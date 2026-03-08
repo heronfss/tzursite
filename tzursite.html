@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TZUR Corretora de Seguros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:      #1A3A5C;
+      --navy-dark: #0F2540;
+      --navy-mid:  #1E4472;
+      --teal:      #3BBFAD;
+      --teal-dark: #2AA090;
+      --teal-glow: rgba(59,191,173,0.18);
+      --gray-sub:  #7A8A99;
+      --cream:     #F4F7FA;
+      --white:     #FFFFFF;
+      --border:    rgba(59,191,173,0.2);
+      --text:      #1A2B3C;
+      --text-lt:   #5A6B7C;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; inset: 0 0 auto; z-index: 300;
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+      background: rgba(15,37,64,0.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(59,191,173,0.15);
+    }
+    .nav-logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo-name { font-size: 1.45rem; font-weight: 800; letter-spacing: .05em; color: #fff; }
+    .nav-logo-sub { font-size: .48rem; font-weight: 600; letter-spacing: .18em; color: var(--gray-sub); text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,.7); text-decoration: none; font-size: .82rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta { background: var(--teal) !important; color: var(--navy-dark) !important; padding: .55rem 1.4rem; border-radius: 6px; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--teal-dark) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; background: var(--navy-dark);
+      display: flex; align-items: center;
+      padding: 7rem 6% 5rem; position: relative; overflow: hidden;
+    }
+    .hero-split { position: absolute; inset: 0; background: linear-gradient(115deg, var(--navy-dark) 55%, var(--navy-mid) 55%); }
+    .hero-glow-1 { position: absolute; top: -100px; right: -100px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(59,191,173,0.12) 0%, transparent 65%); }
+    .hero-glow-2 { position: absolute; bottom: -150px; left: 30%; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(26,68,114,0.5) 0%, transparent 70%); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(59,191,173,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(59,191,173,0.04) 1px, transparent 1px); background-size: 48px 48px; }
+    .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; width: 100%; max-width: 1180px; margin: 0 auto; }
+    .hero-left { animation: slideUp .85s ease both; }
+    .hero-badge { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--border); background: rgba(59,191,173,0.08); color: var(--teal); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .38rem 1rem; border-radius: 100px; margin-bottom: 1.8rem; }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+    .hero-title { font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 800; color: var(--white); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 1.4rem; }
+    .hero-title .hl { background: linear-gradient(90deg, var(--teal) 0%, #62D9CA 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { color: rgba(255,255,255,.58); font-size: .97rem; line-height: 1.8; font-weight: 300; max-width: 490px; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-main { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); color: var(--navy-dark); padding: .9rem 2rem; border-radius: 8px; font-size: .88rem; font-weight: 700; text-decoration: none; transition: opacity .2s, transform .15s; display: inline-flex; align-items: center; gap: .5rem; box-shadow: 0 8px 24px rgba(59,191,173,0.3); }
+    .btn-main:hover { opacity: .9; transform: translateY(-2px); }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,.22); color: var(--white); padding: .9rem 2rem; border-radius: 8px; font-size: .88rem; font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s; display: inline-flex; align-items: center; gap: .5rem; }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+    .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .stat-val { font-size: 1.85rem; font-weight: 800; background: linear-gradient(90deg, var(--teal) 0%, #62D9CA 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-lbl { font-size: .72rem; color: rgba(255,255,255,.4); margin-top: .2rem; font-weight: 400; }
+    .hero-right { display: flex; align-items: center; justify-content: center; animation: fadeIn 1s ease .2s both; }
+    .shield-wrap { position: relative; width: 340px; height: 420px; }
+    .shield-bg-card { position: absolute; inset: 0; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(59,191,173,.15); backdrop-filter: blur(10px); }
+    .shield-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; }
+    .shield-icon-big { width: 110px; height: 110px; }
+    .shield-cards { width: 100%; display: flex; flex-direction: column; gap: .7rem; }
+    .sh-card { background: rgba(255,255,255,.06); border: 1px solid rgba(59,191,173,.12); border-radius: 10px; padding: .9rem 1rem; display: flex; align-items: center; gap: .8rem; transition: background .2s; }
+    .sh-card:hover { background: rgba(59,191,173,.1); }
+    .sh-ic { width: 36px; height: 36px; border-radius: 8px; background: rgba(59,191,173,.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .sh-title { font-size: .82rem; font-weight: 600; color: var(--white); }
+    .sh-sub { font-size: .7rem; color: rgba(255,255,255,.45); margin-top: .1rem; }
+
+    /* OPERADORAS */
+    #operadoras { background: var(--cream); padding: 2.5rem 6%; overflow: hidden; }
+    .op-label { text-align: center; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gray-sub); margin-bottom: 1.4rem; }
+    .op-wrap { overflow: hidden; position: relative; }
+    .op-wrap::before, .op-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; }
+    .op-wrap::before { left: 0; background: linear-gradient(to right, var(--cream), transparent); }
+    .op-wrap::after  { right: 0; background: linear-gradient(to left, var(--cream), transparent); }
+    .op-track { display: flex; gap: 1.5rem; width: max-content; animation: marquee 30s linear infinite; padding: .5rem 0; }
+    .op-track:hover { animation-play-state: paused; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .op-pill { background: var(--white); border: 1px solid #DDE4EC; border-radius: 8px; padding: .6rem 1.3rem; font-size: .78rem; font-weight: 700; color: var(--navy); white-space: nowrap; transition: border-color .2s, color .2s; }
+    .op-pill:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* SOBRE */
+    #sobre { padding: 7rem 6%; }
+    .sobre-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .sec-eyebrow { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: .9rem; }
+    .sec-h2 { font-size: clamp(1.6rem, 2.2vw, 2.3rem); font-weight: 800; color: var(--navy-dark); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 1.2rem; }
+    .sec-p { color: var(--text-lt); font-size: .92rem; line-height: 1.85; font-weight: 400; margin-bottom: 1rem; }
+    .diferenciais { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .dif { background: var(--cream); border-radius: 10px; padding: 1.1rem 1.2rem; border-left: 3px solid var(--teal); }
+    .dif-title { font-size: .85rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+    .dif-desc  { font-size: .76rem; color: var(--text-lt); line-height: 1.55; }
+    .sobre-img-block { position: relative; }
+    .sobre-img { width: 100%; height: 420px; border-radius: 16px; background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, rgba(59,191,173,.3) 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .sobre-img .big-icon { font-size: 6rem; position: relative; z-index: 2; }
+    .sobre-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,37,64,.6), transparent 55%); }
+    .sobre-float { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--white); border-radius: 14px; padding: 1.2rem 1.6rem; box-shadow: 0 20px 60px rgba(0,0,0,.13); text-align: center; }
+    .sf-val { font-size: 2rem; font-weight: 800; color: var(--teal-dark); line-height: 1; }
+    .sf-lbl { font-size: .72rem; color: var(--text-lt); margin-top: .25rem; }
+
+    /* SERVIÇOS */
+    #servicos { background: var(--navy-dark); padding: 7rem 6%; position: relative; overflow: hidden; }
+    #servicos::before { content: ''; position: absolute; top: 0; right: 0; width: 500px; height: 500px; background: radial-gradient(circle, rgba(59,191,173,.08) 0%, transparent 70%); }
+    .servicos-inner { max-width: 1180px; margin: 0 auto; }
+    .sec-center { text-align: center; margin-bottom: 3.5rem; }
+    .sec-center .sec-eyebrow { color: var(--teal); }
+    .sec-center .sec-h2 { color: var(--white); }
+    .sec-center .sec-p { color: rgba(255,255,255,.5); max-width: 520px; margin: 0 auto; }
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .srv-card { background: rgba(255,255,255,.04); border: 1px solid rgba(59,191,173,.1); border-radius: 14px; padding: 2rem 1.8rem; position: relative; overflow: hidden; transition: background .25s, border-color .25s, transform .25s; }
+    .srv-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-dark)); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+    .srv-card:hover { background: rgba(59,191,173,.06); border-color: rgba(59,191,173,.3); transform: translateY(-5px); }
+    .srv-card:hover::before { transform: scaleX(1); }
+    .srv-ico { width: 52px; height: 52px; border-radius: 12px; background: rgba(59,191,173,.12); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem; }
+    .srv-title { font-size: .96rem; font-weight: 700; color: var(--white); margin-bottom: .6rem; }
+    .srv-desc  { font-size: .8rem; color: rgba(255,255,255,.48); line-height: 1.7; }
+    .srv-link { display: inline-flex; align-items: center; gap: .3rem; color: var(--teal); font-size: .78rem; font-weight: 700; margin-top: 1rem; text-decoration: none; transition: gap .2s; }
+    .srv-link:hover { gap: .6rem; }
+
+    /* FAQ */
+    #faq { padding: 7rem 6%; background: var(--cream); }
+    .faq-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.7fr; gap: 6rem; align-items: start; }
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid #D5DDE8; }
+    .faq-q { width: 100%; background: none; border: none; padding: 1.3rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: 'Montserrat', sans-serif; font-size: .88rem; font-weight: 600; color: var(--navy); cursor: pointer; text-align: left; transition: color .2s; }
+    .faq-q:hover { color: var(--teal-dark); }
+    .faq-ico { width: 28px; height: 28px; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--navy); flex-shrink: 0; transition: background .2s, transform .3s, color .2s; }
+    .faq-item.open .faq-ico { background: var(--teal); color: var(--white); transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .38s ease; }
+    .faq-item.open .faq-a { max-height: 300px; }
+    .faq-a p { padding-bottom: 1.3rem; color: var(--text-lt); font-size: .85rem; line-height: 1.8; }
+
+    /* CONTATO */
+    #contato { padding: 7rem 6%; background: var(--white); }
+    .contato-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.35fr; gap: 6rem; align-items: center; }
+    .c-details { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .c-detail { display: flex; align-items: center; gap: 1rem; font-size: .88rem; color: var(--text); }
+    .c-ico { width: 44px; height: 44px; border-radius: 10px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; border: 1px solid #DDE4EC; }
+    .form-box { background: var(--navy-dark); border-radius: 20px; padding: 3rem; border: 1px solid rgba(59,191,173,.15); }
+    .form-box label { display: block; font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: .45rem; }
+    .form-box input, .form-box select, .form-box textarea { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: .8rem 1rem; color: var(--white); font-family: 'Montserrat', sans-serif; font-size: .85rem; outline: none; transition: border-color .2s; margin-bottom: 1.1rem; }
+    .form-box input::placeholder, .form-box textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-box input:focus, .form-box select:focus, .form-box textarea:focus { border-color: var(--teal); }
+    .form-box select option { background: var(--navy-dark); }
+    .form-box textarea { resize: vertical; min-height: 85px; margin-bottom: 1.4rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-send { width: 100%; background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); color: var(--navy-dark); border: none; padding: 1rem; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: .9rem; font-weight: 700; cursor: pointer; transition: opacity .2s, transform .15s; box-shadow: 0 8px 24px rgba(59,191,173,.28); }
+    .btn-send:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer { background: #070F1C; padding: 4.5rem 6% 2rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3.5rem; }
+    .footer-brand p { color: rgba(255,255,255,.35); font-size: .8rem; line-height: 1.75; margin-top: 1rem; font-weight: 300; max-width: 280px; }
+    .f-col h4 { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 1.1rem; }
+    .f-col ul { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .f-col a { color: rgba(255,255,255,.42); text-decoration: none; font-size: .82rem; transition: color .2s; }
+    .f-col a:hover { color: var(--teal); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.06); margin-bottom: 2rem; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: rgba(255,255,255,.28); flex-wrap: wrap; gap: .8rem; }
+    .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+    /* WHATSAPP */
+    .wa-float { position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 999; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(37,211,102,.45); text-decoration: none; transition: transform .2s; }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 30px; height: 30px; fill: white; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .15s; }
+
+    @keyframes slideUp { from{opacity:0;transform:translateY(36px)} to{opacity:1;transform:none} }
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .sobre-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .sobre-img-block { order: -1; }
+      .srv-grid { grid-template-columns: 1fr 1fr; }
+      .faq-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contato-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #hero { padding: 7rem 5% 4rem; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .srv-grid { grid-template-columns: 1fr; }
+      .diferenciais { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <svg width="38" height="44" viewBox="0 0 80 90" fill="none">
+        <path d="M40 4L8 18V44C8 62 22 78 40 86C58 78 72 62 72 44V18L40 4Z" fill="url(#ng)"/>
+        <path d="M40 12L16 24V44C16 58 26 72 40 80C54 72 64 58 64 44V24L40 12Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+        <text x="40" y="57" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="28" fill="white">Z</text>
+        <defs>
+          <linearGradient id="ng" x1="8" y1="4" x2="72" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3BBFAD"/>
+            <stop offset="100%" stop-color="#1A4F8A"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">TZUR</span>
+        <span class="nav-logo-sub">Corretora de Seguros</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+      <li><a href="#contato" class="nav-cta">Cotar Agora</a></li>
+    </ul>
+    <button class="hamburger" id="hbg" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-split"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">Corretora Autorizada SUSEP</div>
+        <h1 class="hero-title">Proteção que você <span class="hl">pode confiar</span> para cada fase da sua vida</h1>
+        <p class="hero-sub">A TZUR conecta você às melhores seguradoras e operadoras do Brasil. Trabalhamos com independência para encontrar a solução ideal — com transparência, agilidade e atendimento humano.</p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn-main">Solicitar Cotação Grátis →</a>
+          <a href="https://wa.me/5521900000000" class="btn-ghost">💬 WhatsApp</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-val">+15</div><div class="stat-lbl">Parceiras Credenciadas</div></div>
+          <div><div class="stat-val">+5mil</div><div class="stat-lbl">Clientes Ativos</div></div>
+          <div><div class="stat-val">20 anos</div><div class="stat-lbl">De Experiência</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="shield-wrap">
+          <div class="shield-bg-card"></div>
+          <div class="shield-center">
+            <svg class="shield-icon-big" viewBox="0 0 120 140" fill="none">
+              <path d="M60 8L12 28V68C12 96 34 120 60 132C86 120 108 96 108 68V28L60 8Z" fill="url(#hg)"/>
+              <path d="M60 20L24 36V68C24 91 40 112 60 122C80 112 96 91 96 68V36L60 20Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <text x="60" y="85" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="44" fill="white">Z</text>
+              <defs>
+                <linearGradient id="hg" x1="12" y1="8" x2="108" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3BBFAD"/><stop offset="100%" stop-color="#1A3A5C"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="shield-cards">
+              <div class="sh-card"><div class="sh-ic">🏥</div><div><div class="sh-title">Plano de Saúde</div><div class="sh-sub">Individual, familiar e empresarial</div></div></div>
+              <div class="sh-card"><div class="sh-ic">🛡️</div><div><div class="sh-title">Seguro de Vida</div><div class="sh-sub">Proteja quem você ama</div></div></div>
+              <div class="sh-card"><div class="sh-ic">🚗</div><div><div class="sh-title">Seguro Auto</div><div class="sh-sub">Múltiplas seguradoras comparadas</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERADORAS -->
+  <section id="operadoras">
+    <p class="op-label">Trabalhamos com as melhores operadoras e seguradoras do Brasil</p>
+    <div class="op-wrap">
+      <div class="op-track">
+        <div class="op-pill">Amil</div><div class="op-pill">Bradesco Saúde</div><div class="op-pill">SulAmérica</div><div class="op-pill">Unimed</div><div class="op-pill">Porto Seguro</div><div class="op-pill">Hapvida</div><div class="op-pill">Intermédica</div><div class="op-pill">Golden Cross</div><div class="op-pill">Assim Saúde</div><div class="op-pill">MedSênior</div><div class="op-pill">Prevent Senior</div><div class="op-pill">Odontoprev</div>
+        <div class="op-pill">Amil</div><div class="op-pill">Bradesco Saúde</div><div class="op-pill">SulAmérica</div><div class="op-pill">Unimed</div><div class="op-pill">Porto Seguro</div><div class="op-pill">Hapvida</div><div class="op-pill">Intermédica</div><div class="op-pill">Golden Cross</div><div class="op-pill">Assim Saúde</div><div class="op-pill">MedSênior</div><div class="op-pill">Prevent Senior</div><div class="op-pill">Odontoprev</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="sobre-inner">
+      <div class="reveal">
+        <p class="sec-eyebrow">Quem Somos</p>
+        <h2 class="sec-h2">Uma corretora independente que trabalha pelo cliente</h2>
+        <p class="sec-p">A TZUR Corretora de Seguros nasceu com um propósito claro: conectar pessoas e empresas às melhores soluções de proteção do mercado, com honestidade e sem conflito de interesses.</p>
+        <p class="sec-p">Nossa independência nos permite comparar produtos de múltiplas seguradoras e indicar o que realmente faz sentido para cada perfil — não o que gera maior comissão.</p>
+        <div class="diferenciais">
+          <div class="dif"><div class="dif-title">⚖️ Imparcialidade</div><div class="dif-desc">Indicamos o melhor produto, com base no seu perfil e necessidade.</div></div>
+          <div class="dif"><div class="dif-title">🤝 Relacionamento</div><div class="dif-desc">Consultor dedicado, disponível antes e depois da contratação.</div></div>
+          <div class="dif"><div class="dif-title">📋 Transparência</div><div class="dif-desc">Explicamos coberturas, carências e exclusões antes da assinatura.</div></div>
+          <div class="dif"><div class="dif-title">⚡ Agilidade</div><div class="dif-desc">Cotação em até 24h. Suporte ativo durante toda a vigência.</div></div>
+        </div>
+      </div>
+      <div class="sobre-img-block reveal reveal-d1">
+        <div class="sobre-img">
+          <span class="big-icon">🤝</span>
+        </div>
+        <div class="sobre-float">
+          <div class="sf-val">98%</div>
+          <div class="sf-lbl">Satisfação dos clientes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="servicos-inner">
+      <div class="sec-center reveal">
+        <p class="sec-eyebrow">Nossos Serviços</p>
+        <h2 class="sec-h2">Tudo o que você precisa em um só lugar</h2>
+        <p class="sec-p">Do plano de saúde ao seguro empresarial — comparamos, orientamos e contratamos por você.</p>
+      </div>
+      <div class="srv-grid reveal reveal-d1">
+        <div class="srv-card"><div class="srv-ico">🏥</div><div class="srv-title">Plano de Saúde</div><div class="srv-desc">Individual, familiar e empresarial. Comparamos Amil, Bradesco, SulAmérica, Unimed e outros para encontrar o melhor custo-benefício.</div><a href="#contato" class="srv-link">Solicitar cotação →</a></div>
+        <div class="srv-card"><div class="srv-ico">🦷</div><div class="srv-title">Plano Odontológico</div><div class="srv-desc">Planos acessíveis com cobertura para consultas, tratamentos, ortodontia e próteses. Pessoa física e empresarial.</div><a href="#contato" class="srv-link">Solicitar cotação →</a></div>
+        <div class="srv-card"><div class="srv-ico">🛡️</div><div class="srv-title">Seguro de Vida</div><div class="srv-desc">Proteção financeira para sua família. Coberturas por morte, invalidez, doenças graves, diária hospitalar e mais.</div><a href="#contato" class="srv-link">Solicitar cotação →</a></div>
+        <div class="srv-card"><div class="srv-ico">🚗</div><div class="srv-title">Seguro Auto</div><div class="srv-desc">Cotação simultânea com as principais seguradoras. Cobertura contra colisão, roubo, incêndio e assistência 24h.</div><a href="#contato" class="srv-link">Solicitar cotação →</a></div>
+        <div class="srv-card"><div class="srv-ico">🏠</div><div class="srv-title">Seguro Residencial</div><div class="srv-desc">Proteja seu imóvel contra incêndio, roubo, danos elétricos, alagamento e conte com assistência emergencial.</div><a href="#contato" class="srv-link">Solicitar cotação →</a></div>
+        <div class="srv-card"><div class="srv-ico">🏢</div><div class="srv-title">Seguros Empresariais</div><div class="srv-desc">Seguro patrimonial, responsabilidade civil, seguro estagiário, frota e benefícios corporativos para todos os portes.</div><a href="#contato" class="srv-link">Solicitar cotação →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="faq-inner">
+      <div class="reveal">
+        <p class="sec-eyebrow">Dúvidas Frequentes</p>
+        <h2 class="sec-h2">Perguntas que nossos clientes sempre fazem</h2>
+        <p class="sec-p" style="margin-top:.8rem;">Não achou o que procura? <a href="#contato" style="color:var(--teal-dark);font-weight:700;text-decoration:none;">Fale com a gente →</a></p>
+      </div>
+      <div class="faq-list reveal reveal-d1">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Contratar pela TZUR tem algum custo extra?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Não. A corretora recebe comissões diretamente das seguradoras e operadoras. Você paga exatamente o mesmo valor que pagaria contratando diretamente — e ainda conta com nosso suporte especializado em todo o processo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Como funciona a cotação? É rápido?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Sim! Basta preencher o formulário ou nos chamar no WhatsApp. Nosso consultor entra em contato em até 24h com múltiplas opções comparadas lado a lado — preços, coberturas e benefícios de cada produto.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Qual a diferença entre plano de saúde e seguro saúde?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>O plano de saúde é regulamentado pela ANS e funciona com rede credenciada. O seguro saúde, regulamentado pela SUSEP, permite livre escolha de prestador com reembolso posterior. Nosso consultor ajuda você a escolher a melhor opção para o seu perfil.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Vocês atendem empresas de qualquer porte?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Sim. Atendemos desde MEIs e microempresas até grandes corporações. Para empresas, oferecemos planos coletivos de saúde e odonto, seguro de vida em grupo, seguro estagiário, frota e responsabilidade civil.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Há suporte depois que eu contratar?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Absolutamente. Auxiliamos em autorizações, sinistros, inclusão de dependentes, portabilidade, renovações e qualquer questão que surja durante a vigência — nosso relacionamento não termina na assinatura.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="contato-inner">
+      <div class="reveal">
+        <p class="sec-eyebrow">Fale Conosco</p>
+        <h2 class="sec-h2">Solicite sua cotação gratuita agora</h2>
+        <p class="sec-p">Nossa equipe de consultores especializados está pronta para encontrar a melhor opção para o seu perfil. Sem compromisso.</p>
+        <div class="c-details">
+          <div class="c-detail"><div class="c-ico">📞</div><span>0800 000 0000 — Ligação gratuita</span></div>
+          <div class="c-detail"><div class="c-ico">💬</div><span>WhatsApp: (21) 99000-0000</span></div>
+          <div class="c-detail"><div class="c-ico">✉️</div><span>contato@tzurcorretora.com.br</span></div>
+          <div class="c-detail"><div class="c-ico">📍</div><span>Rio de Janeiro, RJ — Atendimento presencial com agendamento</span></div>
+        </div>
+      </div>
+      <div class="form-box reveal reveal-d1">
+        <div class="form-row">
+          <div><label>Nome</label><input type="text" placeholder="Seu nome completo" /></div>
+          <div><label>Telefone / WhatsApp</label><input type="tel" placeholder="(00) 00000-0000" /></div>
+        </div>
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com.br" />
+        <label>Produto de Interesse</label>
+        <select>
+          <option value="">Selecione o produto</option>
+          <option>Plano de Saúde Individual / Familiar</option>
+          <option>Plano de Saúde Empresarial</option>
+          <option>Plano Odontológico</option>
+          <option>Seguro de Vida</option>
+          <option>Seguro Auto</option>
+          <option>Seguro Residencial</option>
+          <option>Seguro Empresarial</option>
+          <option>Outro / Mais de um produto</option>
+        </select>
+        <label>Mensagem (opcional)</label>
+        <textarea placeholder="Descreva brevemente o que você precisa..."></textarea>
+        <button class="btn-send">Solicitar Cotação Gratuita →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <svg width="32" height="38" viewBox="0 0 80 90" fill="none">
+              <path d="M40 4L8 18V44C8 62 22 78 40 86C58 78 72 62 72 44V18L40 4Z" fill="url(#fg)"/>
+              <text x="40" y="57" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="28" fill="white">Z</text>
+              <defs><linearGradient id="fg" x1="8" y1="4" x2="72" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3BBFAD"/><stop offset="100%" stop-color="#1A4F8A"/></linearGradient></defs>
+            </svg>
+            <div class="nav-logo-text" style="margin-left:.5rem;">
+              <span class="nav-logo-name">TZUR</span>
+              <span class="nav-logo-sub">Corretora de Seguros</span>
+            </div>
+          </a>
+          <p>Corretora independente autorizada pela SUSEP. Conectamos clientes às melhores soluções de proteção do mercado com transparência e dedicação.</p>
+        </div>
+        <div class="f-col">
+          <h4>Produtos</h4>
+          <ul>
+            <li><a href="#servicos">Plano de Saúde</a></li>
+            <li><a href="#servicos">Plano Odontológico</a></li>
+            <li><a href="#servicos">Seguro de Vida</a></li>
+            <li><a href="#servicos">Seguro Auto</a></li>
+            <li><a href="#servicos">Seguro Residencial</a></li>
+            <li><a href="#servicos">Seguros Empresariais</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#sobre">Quem Somos</a></li>
+            <li><a href="#faq">Dúvidas Frequentes</a></li>
+            <li><a href="#">Trabalhe Conosco</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>Atendimento</h4>
+          <ul>
+            <li><a href="#">0800 000 0000</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#contato">Solicitar Cotação</a></li>
+            <li><a href="#">Portal SUSEP</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <div class="footer-bottom">
+        <span>© 2025 TZUR Corretora de Seguros · SUSEP nº 00000000 · <a href="#">Privacidade</a> · <a href="#">Termos de Uso</a></span>
+        <span>CNPJ: 00.000.000/0001-00 · Rio de Janeiro, RJ</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flutuante -->
+  <a href="https://wa.me/5521900000000" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.getElementById('hbg').addEventListener('click', () => {
+      const nl = document.querySelector('.nav-links');
+      if (nl.style.display === 'flex') {
+        nl.style.display = '';
+      } else {
+        nl.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:rgba(15,37,64,.98);padding:1.5rem 6%;gap:1.5rem;border-top:1px solid rgba(59,191,173,.15);z-index:200;';
+      }
+    });
+  </script>
+</body>
+</html>
